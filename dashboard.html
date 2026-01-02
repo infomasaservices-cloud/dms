@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Dashboard - Debt Manager Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<script src="libs/chart.min.js"></script>
+<script src="libs/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>Debt Manager Pro</header>
+
+<div class="container">
+
+  <div class="card" style="display:flex; justify-content: space-between; align-items:center;">
+    <h2>Welcome, <span id="userLabel"></span></h2>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="card" style="display:flex; gap: 15px; flex-wrap: wrap;">
+    <div class="summaryCard">Total Debt: ₹<span id="totalDebt">0</span></div>
+    <div class="summaryCard">Total Interest: ₹<span id="totalInterest">0</span></div>
+    <div class="summaryCard">Pending Amount: ₹<span id="pendingAmount">0</span></div>
+  </div>
+
+  <!-- Add Debt -->
+  <div class="card">
+    <h2>Add New Debt</h2>
+    <input type="text" id="name" placeholder="Creditor Name">
+    <input type="number" id="amount" placeholder="Amount (₹)">
+    <input type="number" id="interest" placeholder="Interest %">
+    <input type="date" id="due">
+    <button onclick="addDebt()">Add Debt</button>
+  </div>
+
+  <!-- Debt Table -->
+  <div class="card">
+    <h2>My Debts</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Amount</th>
+          <th>Interest</th>
+          <th>EMI (₹)</th>
+          <th>Due Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="debtList"></tbody>
+    </table>
+    <button class="success" onclick="exportPDF()">Export to PDF</button>
+  </div>
+
+  <!-- Charts -->
+  <div class="card">
+    <h2>Debt Analytics</h2>
+    <canvas id="debtChart" style="width:100%; max-width:600px;"></canvas>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

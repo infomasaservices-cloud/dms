@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Debt Manager Pro - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Debt Manager Pro</header>
+
+<div class="container">
+  <div class="card" id="authBox">
+    <h2>Login / Register</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button class="success" onclick="register()">Register</button>
+  </div>
+</div>
+
+<script>
+const adminUser = "admin";
+const adminPass = "admin123";
+
+// Load users
+function getUsers() {
+    return JSON.parse(localStorage.getItem("users")) || {};
+}
+
+function saveUsers(users) {
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+// Login
+function login() {
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value;
+    const users = getUsers();
+
+    if(u === adminUser && p === adminPass){
+        localStorage.setItem("currentUser", u);
+        localStorage.setItem("role", "admin");
+        window.location.href = "admin.html";
+        return;
+    }
+
+    if(users[u] && users[u].password === p){
+        localStorage.setItem("currentUser", u);
+        localStorage.setItem("role", "user");
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Invalid credentials or user does not exist.");
+    }
+}
+
+// Register
+function register() {
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value;
+    if(!u || !p) return alert("Please fill all fields.");
+
+    const users = getUsers();
+    if(users[u]) return alert("User already exists");
+
+    users[u] = { password: p, debts: [] };
+    saveUsers(users);
+    alert("Registration successful. Please login.");
+}
+</script>
+
+</body>
+</html>
